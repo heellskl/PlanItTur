@@ -1,0 +1,562 @@
+html {
+    scroll-behavior: smooth; 
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f0f8ff; /* ашық көк фон */
+    color: #f7f7f7; /* мәтін қара */
+    overflow-x: hidden;
+}
+
+.container {
+    width: 80%;
+    max-width: 1300px;
+    margin: 0 auto; 
+}
+
+
+/* Navbar */
+.navbar {
+    padding: 20px 0;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    position: relative; /* важно для абсолютного позиционирования кнопки */
+    justify-content: flex-start; 
+    padding: 0 150px;
+}
+
+.logo img {
+    width: 50px;
+    border-radius: 10px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 30px;
+    margin: 0 auto; /* Бұл сілтемелерді орталыққа апарады */
+}
+
+.nav-links a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: #1E90FF;
+}
+
+.hero {
+    position: relative;
+    text-align: center;
+    height: 100vh; 
+}
+
+.profile-box {
+  position: relative;
+  left: 10px;
+  display: inline-block;
+  top: 5px;
+  background: rgba(78, 110, 162, 0.344);
+  padding: 10px 15px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(255, 254, 254, 0.1);
+}
+
+
+/* Кнопка отдельно */
+.book-btn-wrapper {
+    position: absolute;
+    right: 20px; /* расстояние от правого края */
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.book-btn {
+    background: #1E90FF;
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-top: 170px; 
+}
+
+.hero-img {
+    width: 50px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+.hero-bg {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+    filter: brightness(0.35); 
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    line-height: 1.15;
+}
+
+.hero h1 span {
+    color: #0099cc; /* басты сөздің түсі */
+}
+
+.hero p {
+    max-width: 450px;
+    color: #e2e2e2; /* мәтін қара */
+    margin-bottom: 30px;
+}
+
+.cta-btn {
+    background-color: #0099cc; /* түймешік көк */
+    color: white;
+    padding: 14px 26px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(90px);
+    transition: all 0.8s ease; 
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stats {
+    background: #fff;
+    color: #111;
+    padding: 60px 0;
+}
+
+.stats-inner {
+    display: flex;
+    justify-content: space-between;
+    text-align: center;
+}
+
+.stat-box h2 {
+    color: #0099cc; /* статистика сандары */
+    font-size: 40px;
+    margin: 0;
+}
+
+.stat-box p {
+    font-size: 16px;
+    margin-top: 6px;
+}
+
+.featured {
+    padding: 80px 0;
+    background: #efefef;
+    color: #000;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.section-header h2 {
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.carousel-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.cars-slider {
+    display: flex;
+    gap: 20px;
+    transition: transform 0.4s ease;
+}
+
+.car-card {
+    min-width: 320px;
+    border-radius: 18px;
+    padding: 20px;
+    text-align: left;
+    border: 2px solid #0099cc; /* карточка шекарасы */
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    background: white;
+}
+
+.car-img {
+    position: relative;
+}
+
+.car-img img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    transition: 0.3s ease;
+}
+
+.car-card:hover {
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border-color: #66c2ff; 
+    background: linear-gradient(to bottom, #e6f2ff, #ffffff);
+}
+
+.car-card:hover img {
+    transform: scale(1.05);
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: #0099cc; /* arrow көк */
+    color: #fff;
+    border: none;
+    padding: 15px 15px;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 20px;
+    z-index: 3;
+    overflow: visible;
+    margin: 10px;
+}
+
+.arrow.left {
+    left: -5px;
+}
+
+.arrow.right {
+    right: -5px;
+}
+
+.arrow:hover {
+    background: #0077aa; /* hover көк */
+}
+
+.car-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #1a1a1a;
+}
+
+.car-card .type {
+    font-size: 14px;
+    letter-spacing: 1px;
+    color: #555;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.car-info {
+    margin-top: 20px;
+}
+
+.car-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #ececec;
+    color: #444;
+    font-size: 15px;
+}
+
+.locations {
+    padding: 70px 0;
+    color: #111;
+    background: #fff;
+}
+
+.loc-title {
+    margin-bottom: 25px;
+}
+
+.locations-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.loc-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 14px;
+}
+
+.loc-card p {
+    margin-top: 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.howitworks {
+    padding: 80px 0;
+    background: #e6f2ff; /* ашық көк фон */
+    color: #006699; /* мәтін көк */
+}
+
+.how-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: start;
+}
+
+.how-left h4 {
+    color: #0099cc; /* HOW IT WORKS х4 */
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.how-left h2 {
+    font-size: 40px;
+    font-weight: 800;
+    line-height: 1.2;
+    margin-bottom: 20px;
+}
+
+.how-left p {
+    color: #111; /* мәтін қара */
+    font-size: 17px;
+    margin-bottom: 35px;
+}
+
+.how-btn {
+    display: inline-block;
+    background: #0099cc; /* түймешік көк */
+    color: #fff;
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: 0.3s ease;
+}
+
+.how-btn:hover {
+    background: #0077aa;
+}
+
+.how-right {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 45px 35px;
+}
+
+.how-step h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    
+}
+
+.how-step p {
+    font-size: 15px;
+    color: #111;
+    line-height: 1.5;
+}
+
+.how-step {
+    transition: 0.3s;
+    position: relative;
+    padding-left: 10px
+}
+
+.how-step:hover {
+    transform: translateY(-5px);
+}
+
+.how-step::before {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: #0099cc; /* дөңгелек көк */
+    border-radius: 50%;
+    top: -15px;
+    left: -9px;
+    z-index: 0;
+    opacity: 0.90;
+}
+
+.how-step img {
+    position: relative;
+    z-index: 2;
+    width: 45px;
+    margin-bottom: 15px;
+}
+
+.footer {
+    background: #003366; /* футер фон көк */
+    padding: 50px 0 20px;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1.5fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-section h3 {
+    margin-bottom: 20px;
+}
+
+.footer-section p {
+    color: #f0f8ff; /* футер мәтіні ашық */
+    margin-bottom: 20px;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 10px;
+}
+
+.footer-section ul li a {
+    color: #f0f8ff; /* футер сілтеме ашық */
+    text-decoration: none;
+}
+
+.footer-section ul li a:hover {
+    color: #66c2ff; /* футер hover көк */
+}
+
+.newsletter-form {
+    display: flex;
+    margin-top: 15px;
+}
+
+.newsletter-form input {
+    flex: 1;
+    padding: 10px;
+    background: rgba(255,255,255,0.15); /* форманың input фоны ашық */
+    border: 1px solid #0077aa;
+    border-radius: 5px 0 0 5px;
+    color: white;
+}
+
+.newsletter-form button {
+    background: #0099cc; /* форманың түймешігі көк */
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 0 5px 5px 0;
+    cursor: pointer;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #0077aa;
+    color: #cce6ff;
+}
+
+/*  MEDIA QUERIES / RESPONSIVE  */
+@media (max-width: 900px) {
+    .how-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .how-right {
+        grid-template-columns: 1fr;
+    }
+}
+
+.burger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+}
+
+.burger span {
+    width: 28px;
+    height: 3px;
+    background: #111;
+    border-radius: 4px;
+    transition: 0.3s;
+}
+
+@media (max-width: 850px) {
+    .nav-links {
+        position: absolute;
+        top: 80px;
+        right: 20px;
+        background: rgba(0,0,0,0.9);
+        backdrop-filter: blur(6px);
+        padding: 20px 25px;
+        border-radius: 12px;
+        display: none;
+        flex-direction: column;
+        gap: 20px;
+        z-index: 1000;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .burger {
+        display: flex;
+    }
+
+    .rent-btn {
+        display: none;
+    }
+}
+
+.burger.active span:nth-child(1) {
+    transform: translateY(8px) rotate(45deg);
+}
+
+.burger.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.burger.active span:nth-child(3) {
+    transform: translateY(-8px) rotate(-45deg);
+}

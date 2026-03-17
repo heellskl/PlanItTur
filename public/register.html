@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register - PlanIt</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body class="bg">
+
+  <div class="form-box left-box">
+    <h2>Create Account</h2>
+
+    <input type="text" id="firstname" placeholder="First Name">
+    <input type="text" id="lastname" placeholder="Last Name">
+    <input type="number" id="age" min="1" placeholder="Age">
+    <input type="email" id="email" placeholder="Email (must be gmail)">
+    <input type="password" id="password" placeholder="Password">
+    <input type="password" id="confirm" placeholder="Confirm Password">
+
+    <button onclick="register()">Register</button>
+
+    <p id="regMessage"></p>
+    <button id="loginBtn" style="display:none;" onclick="goToLogin()">Login</button>
+
+    <p class="switch-text">
+      Already have an account? <a href="login.html">Login</a>
+    </p>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

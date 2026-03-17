@@ -1,0 +1,95 @@
+/* Background */
+body.bg {
+  background: url("img/back.jpg") no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: flex-start; /* левый край */
+  align-items: center;         /* вертикальное центрирование */
+  height: 100vh;
+  margin: 0;
+  padding-left: 50px;          /* отступ от левого края */
+}
+
+
+/* FORM CONTAINER */
+.left-box {
+  width: 400px; /* уменьшено с 630px */
+  margin: 20px;
+}
+
+.form-box {
+  padding: 25px; /* уменьшено с 35px */
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 12px; /* немного меньше */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  text-align: left;
+}
+
+.form-box h2 {
+  margin-bottom: 15px;
+  font-size: 22px; /* уменьшено с 26px */
+}
+
+/* Inputs */
+.form-box input {
+  width: 100%;
+  padding: 10px; /* уменьшено с 12px */
+  margin: 8px 0; /* уменьшено с 10px */
+  border-radius: 5px; /* уменьшено с 6px */
+  border: none;
+  outline: none;
+  font-size: 14px; /* уменьшено с 16px */
+}
+
+/* Buttons */
+button {
+  width: 100%;
+  padding: 10px; /* уменьшено с 12px */
+  margin-top: 12px; /* уменьшено с 15px */
+  background-color: #1f416d;
+  border: none;
+  color: white;
+  font-size: 15px; /* уменьшено с 17px */
+  border-radius: 5px; /* уменьшено с 6px */
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1f416d;
+}
+
+/* Text */
+#message, 
+#regMessage {
+  color: yellow;
+  margin-top: 8px;
+}
+
+.switch-text {
+  margin-top: 12px;
+  font-size: 13px; /* уменьшено с 14px */
+  text-align: left;
+}
+
+.switch-text a {
+  color: #aed3ff;
+}
+
+/* Welcome page */
+.welcome-box {
+  width: 350px; /* уменьшено с 420px */
+  padding: 25px; /* уменьшено с 35px */
+  background: rgba(255, 255, 255, 0.13);
+  border-radius: 10px; /* уменьшено с 12px */
+  backdrop-filter: blur(10px);
+  text-align: left;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.welcome-box h2 {
+  color: white;
+  margin-bottom: 20px; /* уменьшено с 25px */
+  font-size: 20px; /* уменьшено с 22px */
+}

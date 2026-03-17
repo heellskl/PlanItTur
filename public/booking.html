@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AirPlane Booking - Main</title>
+    <style>
+        /* Сброс отступов */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: url(4K-Travel-Wallpaper-HD-Free-download.jpg) no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(0,0,0,0.4);
+            z-index: -1;
+        }
+
+        /* Navbar */
+        header.navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background: #001a33;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between; /* logo мен навигацияны бөледі */
+            width: 100%;
+            padding: 0 150px;
+        }
+
+        .logo img {
+            width: 50px;
+            border-radius: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            margin: 0 auto; /* орталыққа апару */
+        }
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .nav-links a:hover {
+            color: #1E90FF;
+        }
+
+        /* Welcome Box */
+        .welcome-box {
+            max-width: 900px;
+            margin: 140px auto 50px;
+            padding: 30px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .welcome-box h2 {
+            font-size: 32px;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .welcome-box p {
+            font-size: 18px;
+            margin-bottom: 25px;
+        }
+
+        /* Booking Form */
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            font-size: 16px;
+        }
+
+        .btn {
+            background: #001a33;
+            color: #fff;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #1E90FF;
+            transform: scale(1.05);
+        }
+
+        /* Dropdown */
+        .dropdown {
+            position: relative;
+            width: 100%;
+        }
+
+        .dropdown-header {
+            padding: 12px 15px;
+            background: rgba(255,255,255,0.9);
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .dropdown-content {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: rgba(255,255,255,0.95);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 5px;
+            color: #000;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+
+        .class-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .class-btn {
+            padding: 8px 15px;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+            background: #e6e6e6;
+            color: #000;
+            transition: 0.3s;
+        }
+
+        .class-btn.active {
+            background: #0077ff;
+            color: #fff;
+        }
+
+        .booking-result {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #fff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.7);
+        }
+
+        /* Tours Section */
+        .tour-container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto 0;
+            padding: 20px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+        }
+
+        .tour-container h2 {
+            margin-bottom: 15px;
+            color: #222;
+        }
+
+        .tour-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 10px;
+            scroll-behavior: smooth;
+        }
+
+        .tour-card {
+            min-width: 250px;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+            text-align: center;
+        }
+
+        .tour-card img {
+            width: 200px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .tour-card h3,
+        .tour-card p {
+            color: #000 !important;
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            text-align: center;
+            background-color: rgba(0,0,50,0.8);
+            padding: 10px;
+        }
+
+    </style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-inner">
+        <div class="logo">
+            <img src="logo.png" alt="VLADEX Rentals">
+        </div>
+
+        <nav class="nav-links" id="navMenu">
+            <a href="home_page.html">HOME</a>
+            <a href="booking.html" style="color:#1E90FF;">BOOKING</a>
+            <a href="about.html">ABOUT</a>
+            <a href="services.html">SERVICES</a>
+            <a href="contact.html">CONTACT US</a>
+        </nav>
+    </div>
+</header>
+
+<div class="welcome-box">
+    <h2>Book Your Flight</h2>
+    <p>Choose your trip details and start your adventure!</p>
+
+    <form id="bookingForm" class="booking-form">
+        <div class="form-row">
+            <div class="form-group">
+                <label for="from">From:</label>
+                <input type="text" id="from" placeholder="City of departure" required>
+            </div>
+            <div class="form-group">
+                <label for="to">To:</label>
+                <input type="text" id="to" placeholder="Destination city" required>
+            </div>
+            <div class="form-group">
+                <label for="date">Departure Date:</label>
+                <input type="date" id="date" required>
+            </div>
+            <div class="form-group">
+                <label for="return">Return Flight:</label>
+                <input type="date" id="return">
+            </div>
+        </div>
+
+        <div class="dropdown">
+            <div class="dropdown-header" id="passengerToggle">
+                Passengers: <span id="passengerSummary">1</span> — <span id="classSummary">Economy</span>
+            </div>
+
+            <div class="dropdown-content" id="passengerMenu">
+                <label>Adults:</label>
+                <input type="number" id="adults" min="0" value="1">
+
+                <label>Students (10% off):</label>
+                <input type="number" id="students" min="0" value="0">
+
+                <label>Children (50% off):</label>
+                <input type="number" id="children" min="0" value="0">
+
+                <label>Class:</label>
+                <div class="class-buttons">
+                    <button class="class-btn active" data-class="Economy">Economy</button>
+                    <button class="class-btn" data-class="Business">Business</button>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn">Search Flights</button>
+    </form>
+
+    <div id="result" class="booking-result"></div>
+</div>
+
+<div class="tour-container">
+    <h2>Recommended Tours</h2>
+    <div class="tour-scroll">
+        <div class="tour-card">
+            <img src="it.jpg" alt="Rome">
+            <h3>Rome</h3>
+            <p>From $499</p>
+        </div>
+        <div class="tour-card">
+            <img src="paris.jpg" alt="Paris">
+            <h3>Paris</h3>
+            <p>From $699</p>
+        </div>
+        <div class="tour-card">
+            <img src="r.jpg" alt="Bali">
+            <h3>Bali</h3>
+            <p>From $399</p>
+        </div>
+        <div class="tour-card">
+            <img src="to.jpg" alt="Tokyo">
+            <h3>Tokyo</h3>
+            <p>From $550</p>
+        </div>
+    </div>
+</div>
+
+
+<script>
+    let selectedClass = "Economy";
+
+    document.getElementById("passengerToggle").addEventListener("click", function(){
+        let menu = document.getElementById("passengerMenu");
+        menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+    });
+
+    document.querySelectorAll(".class-btn").forEach(btn => {
+        btn.addEventListener("click", function(e){
+            e.preventDefault();
+            document.querySelectorAll(".class-btn").forEach(b => b.classList.remove("active"));
+            this.classList.add("active");
+            selectedClass = this.dataset.class;
+            document.getElementById("classSummary").textContent = selectedClass;
+        });
+    });
+
+    function updatePassengerSummary() {
+        let a = parseInt(document.getElementById("adults").value) || 0;
+        let s = parseInt(document.getElementById("students").value) || 0;
+        let c = parseInt(document.getElementById("children").value) || 0;
+        document.getElementById("passengerSummary").textContent = a + s + c;
+    }
+
+    document.querySelectorAll("#adults, #students, #children").forEach(input => {
+        input.addEventListener("input", updatePassengerSummary);
+    });
+
+    document.addEventListener("click", function(e){
+        if(!e.target.closest(".dropdown")){
+            document.getElementById("passengerMenu").style.display = "none";
+        }
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", function(e){
+        e.preventDefault();
+        let from = document.getElementById("from").value;
+        let to = document.getElementById("to").value;
+        let departureDate = document.getElementById("date").value;
+        let returnDate = document.getElementById("return").value;
+
+        let adults = parseInt(document.getElementById("adults").value) || 0;
+        let students = parseInt(document.getElementById("students").value) || 0;
+        let children = parseInt(document.getElementById("children").value) || 0;
+
+        let totalPassengers = adults + students + children;
+
+        if(!from || !to || !departureDate || totalPassengers === 0){
+            document.getElementById("result").innerHTML = "Please fill all required fields!";
+            return;
+        }
+
+        if(returnDate && new Date(returnDate) <= new Date(departureDate)){
+            document.getElementById("result").innerHTML = "Return date must be after departure date!";
+            return;
+        }
+
+        let basePrice = selectedClass === "Business" ? 350 : 199;
+
+        let totalPrice =
+            adults * basePrice +
+            students * basePrice * 0.9 +
+            children * basePrice * 0.5;
+
+        if(returnDate){
+            totalPrice *= 2;
+        }
+
+        let totalTickets = totalPassengers * (returnDate ? 2 : 1);
+
+        let resultText = `
+            Flight found! <br>
+            ${from} → ${to} <br>
+            Departure: ${departureDate} <br>
+        `;
+
+        if(returnDate){
+            resultText += `Return: ${returnDate} <br>`;
+        }
+
+        resultText += `
+            Passengers: ${totalPassengers} <br>
+            Adults: ${adults}, Students: ${students}, Children: ${children} <br>
+            Class: ${selectedClass} <br>
+            Total Tickets: ${totalTickets} <br>
+            Total Price: $${totalPrice.toFixed(2)}
+        `;
+
+        document.getElementById("result").innerHTML = resultText;
+    });
+</script>
+
+</body>
+</html>

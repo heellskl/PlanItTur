@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - PlanIt</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+
+        .navbar {
+            background: rgba(0, 51, 102, 0.95); /* көк түске ауыстырылды */
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-inner {
+            display: flex;
+            align-items: center;
+        }
+
+
+
+
+        .logo img {
+            width: 50px;
+            border-radius: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            margin: 0 auto; /* Бұл сілтемелерді орталыққа апарады */
+        }
+
+
+        .nav-links a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #3399ff;
+        }
+
+        .rent-btn {
+            background: #3399ff; /* көк түске ауыстырылды */
+            color: white;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .rent-btn:hover {
+            background: #0066cc;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 30px;
+            height: 21px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            display: block;
+            height: 3px;
+            width: 100%;
+            background-color: #ffffff; /* мобиль менюдің сызықтарын да көкке сәйкес ақ етеміз */
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 80px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            z-index: 999;
+            padding: 20px 0;
+        }
+
+        .mobile-menu.active {
+            display: block;
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            text-align: center;
+        }
+
+        .mobile-nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 10px 0;
+        }
+
+        .mobile-nav-links a:hover {
+            color: #3399ff;
+        }
+
+        .services-hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('img/hero-car.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+        }
+
+        .services-hero-content h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #003366; /* көкке ауыстырылды */
+        }
+
+        .services-hero-content h1 span {
+            color: #3399ff;
+        }
+
+        .services-hero-content p {
+            font-size: 18px;
+            color: #333;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .services-section {
+            padding: 80px 0;
+            background: #003366;
+            color: white;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .services-section .section-header h2 {
+            color: #ffffff;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            background: rgba(255,255,255,0.05);
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3399ff;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            color: #3399ff;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .service-card p {
+            color: #ccc;
+        }
+
+        .why-section {
+            padding: 80px 0;
+            background: #f0f8ff;
+            color: #003366;
+        }
+
+        .why-section .section-header h2 {
+            color: #003366;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .why-box {
+            background: #e6f0ff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3399ff;
+            transition: transform 0.3s;
+        }
+
+        .why-box:hover {
+            transform: translateY(-5px);
+        }
+
+        .why-box h3 {
+            color: #3399ff;
+            margin-bottom: 15px;
+        }
+
+        .why-box p {
+            color: #003366;
+        }
+
+        .how-section {
+            padding: 80px 0;
+            background: #003366;
+            color: white;
+        }
+
+        .how-section .section-header h2 {
+            color: #f0f8ff;
+        }
+
+        .how-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .how-card {
+            background: rgba(255,255,255,0.05);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3399ff;
+            transition: transform 0.3s;
+        }
+
+        .how-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .how-card h3 {
+            color: #3399ff;
+            margin-bottom: 10px;
+        }
+
+        .how-card p {
+            color: #ccc;
+        }
+
+
+        .pricing-section {
+            padding: 80px 0;
+            background: #f0f8ff;
+            color: #003366;
+        }
+
+        .pricing-section .section-header h2 {
+            color: #003366;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .price-card {
+            background: #e6f0ff;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #3399ff;
+            transition: transform 0.3s;
+        }
+
+        .price-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .price-card h3 {
+            color: #3399ff;
+            margin-bottom: 15px;
+            font-size: 22px;
+        }
+
+        .price-card p {
+            font-size: 18px;
+            font-weight: bold;
+            color: #003366;
+        }
+
+        .faq-section {
+            padding: 80px 0;
+            background: #003366;
+            color: white;
+        }
+
+        .faq-section .section-header h2 {
+            color: white;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #3399ff;
+            transition: background-color 0.3s;
+        }
+
+        .faq-item:hover {
+            background: rgba(255,255,255,0.08);
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .faq-question h4 {
+            color: white;
+        }
+
+        .faq-toggle {
+            color: #3399ff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .faq-answer {
+            margin-top: 15px;
+            color: #ccc;
+            display: none;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(rgba(255,255,255,0.9), rgba(255,255,255,0.9)), url('img/cta-bg.jpg');
+            background-size: cover;
+            background-position: center;
+            text-align: center;
+            color: #003366;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            color: #003366;
+        }
+
+        .cta-btn {
+            background: #3399ff;
+            color: white;
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 18px;
+            font-weight: bold;
+            display: inline-block;
+            transition: background-color 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: #0066cc;
+        }
+
+
+        @media (max-width: 768px) {
+            .services-grid,
+            .why-grid,
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .how-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .services-hero-content h1 {
+                font-size: 36px;
+            }
+
+            .section-header h2 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .how-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .services-hero-content h1 {
+                font-size: 32px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header class="navbar">
+        <div class="container nav-inner">
+            <div class="logo">
+                <img src="logo.png" alt="Turистік PlanIt">
+            </div>
+            <nav class="nav-links">
+                <a href="home_page.html">HOME</a>
+                <a href="booking.html">BOOKING</a>
+                <a href="about.html">ABOUT</a>
+                <a href="services.html" style="color:#3399ff;">SERVICES</a>
+                <a href="contact.html">CONTACT US</a>
+            </nav>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-menu">
+        <div class="container">
+            <nav class="mobile-nav-links">
+                <a href="home_page.html">HOME</a>
+                <a href="#">ABOUT</a>
+                <a href="services.html" style="color:#3399ff;">SERVICES</a>
+                <a href="contact.html">CONTACT US</a>
+            </nav>
+        </div>
+    </div>
+
+    <section class="services-hero">
+        <div class="container">
+            <div class="services-hero-content">
+                <h1>Our <span>Tourism Services</span></h1>
+                <p>Plan your unforgettable trips with our expert guides, premium itineraries and reliable support.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>What We Offer</h2>
+            </div>
+            
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3>Daily Tours</h3>
+                    <p>Explore cities and attractions with flexible day trips and expert guidance.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Multi-Day Trips</h3>
+                    <p>Experience extended tours with affordable packages for solo travelers and groups.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Private Guide Service</h3>
+                    <p>Personalized tours with professional guides for a unique experience.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Airport Transfers</h3>
+                    <p>Comfortable pick-up and drop-off to start your journey stress-free.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>Hotel Delivery</h3>
+                    <p>We organize your accommodation and local transfers efficiently.</p>
+                </div>
+                
+                <div class="service-card">
+                    <h3>24/7 Assistance</h3>
+                    <p>Support available anytime to ensure a smooth travel experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="why-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Us</h2>
+            </div>
+            
+            <div class="why-grid">
+                <div class="why-box">
+                    <h3>Expert Guides</h3>
+                    <p>Our team ensures safe, engaging, and informative travel experiences.</p>
+                </div>
+                
+                <div class="why-box">
+                    <h3>Transparent Pricing</h3>
+                    <p>No hidden fees. Full price breakdown before booking your trip.</p>
+                </div>
+                
+                <div class="why-box">
+                    <h3>24/7 Customer Care</h3>
+                    <p>Always ready to assist you during your journey.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="how-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>How It Works</h2>
+            </div>
+            
+            <div class="how-grid">
+                <div class="how-card">
+                    <h3>1. Choose Your Trip</h3>
+                    <p>Select the perfect tour package from our collection.</p>
+                </div>
+                
+                <div class="how-card">
+                    <h3>2. Submit a Request</h3>
+                    <p>Fill a short form — it takes less than a minute.</p>
+                </div>
+                
+                <div class="how-card">
+                    <h3>3. Confirm Booking</h3>
+                    <p>We verify your details and send the itinerary promptly.</p>
+                </div>
+                
+                <div class="how-card">
+                    <h3>4. Enjoy Your Journey</h3>
+                    <p>Start your adventure with our expert support and guidance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="faq-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>FAQ</h2>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>What documents are needed for booking?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Passport or ID card.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>Are deposits required?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, it depends on the selected package.</p>
+                </div>
+            </div>
+            
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h4>How does payment work?</h4>
+                    <span class="faq-toggle">+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Cash, card or online transfer.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Plan Your Trip?</h2>
+            <a href="contact.html" class="cta-btn">Contact Us</a>
+        </div>
+    </section>
+
+    <script>
+
+        const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+            
+            const spans = mobileMenuBtn.querySelectorAll('span');
+            if (mobileMenu.classList.contains('active')) {
+                spans[0].style.transform = 'rotate(45deg) translate(5px, 5px)';
+                spans[1].style.opacity = '0';
+                spans[2].style.transform = 'rotate(-45deg) translate(7px, -6px)';
+            } else {
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            }
+        });
+        
+        document.querySelectorAll('.mobile-nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                
+                const spans = mobileMenuBtn.querySelectorAll('span');
+                spans[0].style.transform = 'none';
+                spans[1].style.opacity = '1';
+                spans[2].style.transform = 'none';
+            });
+        });
+        
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                const isOpen = item.classList.contains('open');
+                
+                document.querySelectorAll('.faq-item.open').forEach(openItem => {
+                    if (openItem !== item) {
+                        openItem.classList.remove('open');
+                        openItem.querySelector('.faq-toggle').textContent = '+';
+                    }
+                });
+                
+                if (!isOpen) {
+                    item.classList.add('open');
+                    question.querySelector('.faq-toggle').textContent = '-';
+                } else {
+                    item.classList.remove('open');
+                    question.querySelector('.faq-toggle').textContent = '+';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

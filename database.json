@@ -1,0 +1,39 @@
+{
+  "users": [
+    {
+      "firstname": "Birganym",
+      "lastname": "Bekbossyn",
+      "age": 20,
+      "email": "birganym@gmail.com",
+      "pass": "bb123456"
+    },
+    {
+      "firstname": "Birganym",
+      "lastname": "Bekbossyn",
+      "age": "19",
+      "email": "birganymm@gmail.com",
+      "pass": "bb123456"
+    },
+    {
+      "firstname": "Nuriya",
+      "lastname": "Sultanseitova",
+      "age": "20",
+      "email": "nuriya@gmail.com",
+      "pass": "bb123456"
+    },
+    {
+      "firstname": "Aknur",
+      "lastname": "Aubakir",
+      "age": "19",
+      "email": "aknuraubakir25@gmail.com",
+      "pass": "aknur123"
+    },
+    {
+      "firstname": "Amina",
+      "lastname": "Kudageldina",
+      "age": "19",
+      "email": "kudagekdinaamina84@gmail.com",
+      "pass": "aminasdu123"
+    }
+  ]
+}

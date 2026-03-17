@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Profile - PlanIt</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body class="bg">
+  <div class="form-box left-box">
+    <h2>Your Profile</h2>
+
+    <p><b>Name:</b> <span id="name"></span></p>
+    <p><b>Age:</b> <span id="age"></span></p>
+    <p><b>Email:</b> <span id="email"></span></p>
+
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) {
+      window.location.href = "login.html";
+    }
+
+    document.getElementById("name").textContent = user.firstname + " " + user.lastname;
+    document.getElementById("age").textContent = user.age;
+    document.getElementById("email").textContent = user.email;
+
+    function logout() {
+      localStorage.removeItem("user");
+      window.location.href = "login.html";
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,482 @@
+<html>
+<head>
+    <title>Tour home page</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<header class="navbar">
+    <div class="nav-inner">
+        <div class="logo">
+            <img src="logo.png" alt="VLADEX Rentals">
+        </div>
+
+        <div id="profileBox" class="profile-box">
+            <span id="profileName"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+
+        <nav class="nav-links" id="navMenu">
+            <a href="home_page.html" style="color:#1E90FF;">HOME</a>
+            <a href="booking.html">BOOKING</a>
+            <a href="about.html">ABOUT</a>
+            <a href="services.html">SERVICES</a>
+            <a href="contact.html">CONTACT US</a>
+        </nav>
+    
+
+        <!-- Кнопка BOOK NOW -->
+        <div class="book-btn-wrapper">
+            <a class="book-btn" href="booking.html">Book now</a>
+        </div>
+
+        <!-- Burger Menu -->
+        <div class="burger" id="burgerMenu" onclick="toggleMenu()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </div>
+
+</header>
+
+
+
+<!-- red car -->
+<section class="hero">
+    <img class="hero-bg" src="8105681.jpg" alt="car">
+
+    <div class="container hero-content reveal">
+        <h1>
+           Explore the World<br>
+            with <span>PlanIt Tours</span>
+        </h1>
+
+        <p>
+              Discover breathtaking places, enjoy unique experiences, and make memories that last a lifetime.
+        </p>
+
+        <a href="#featured" class="cta-btn">VIEW OUR TOURS</a>
+    </div>
+</section>
+
+
+
+
+
+<!--  STATISTICS SECTION -->
+<section class="stats ">
+    <div class="container stats-inner">
+        <div class="stat-box reveal">
+            <h2>10+</h2>
+            <p>Years of Experience</p>
+        </div>
+        <div class="stat-box reveal">
+            <h2>1000+</h2>
+            <p>Happy Travelers</p>
+        </div>
+        <div class="stat-box reveal">
+            <h2>200+</h2>
+            <p>Tours Offered</p>
+        </div>
+        <div class="stat-box reveal">
+            <h2>4+</h2>
+            <p>Destinations</p>
+        </div>
+    </div>
+</section>
+
+
+<!-- FEATURED CARS -->
+<section class="featured" id="featured">
+
+  <div class="container">
+
+        <div class="section-header">
+            <h2>Our Tours</h2>
+        </div>
+        
+        </div>
+
+        <div class="carousel-container">
+
+            <button class="arrow left" onclick="slideLeft()">&#10094;</button>
+
+            <div class="cars-slider">
+
+                <div class="car-card reveal">
+                    <h3>Paris City Highlights</h3>
+                    <div class="type">1-Day Tour</div>
+                    <div class="car-img">
+                        <img src="France-Paris.jpg" alt="Paris Tour">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-info-row">
+                            <span>Duration</span>
+                            <span>8 hours</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Group Size</span>
+                            <span>15</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Includes</span>
+                            <span>Meals & Tickets</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="car-card reveal">
+                    <h3>Rome Ancient Wonders</h3>
+                    <div class="type">2-Day Tour</div>
+                    <div class="car-img">
+                        <img src="travel7.jpg" alt="Rome Tour">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-info-row">
+                            <span>Duration</span>
+                            <span>16 hours</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Group Size</span>
+                            <span>12</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Includes</span>
+                            <span>Hotel & Meals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="car-card reveal">
+                    <h3>Safari Adventure Kenya</h3>
+                    <div class="type">3-Day Tour</div>
+                    <div class="car-img">
+                        <img src="Kenya-Safari.jpg" alt="Safari Tour">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-info-row">
+                            <span>Duration</span>
+                            <span>72 hours</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Group Size</span>
+                            <span>8</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Includes</span>
+                            <span>Lodging & Meals</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="car-card reveal">
+                    <h3>Tokyo Nightlife Experience</h3>
+                    <div class="type">Evening Tour</div>
+                    <div class="car-img">
+                        <img src="tokyo.jpeg" alt="Tokyo Tour">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-info-row">
+                            <span>Duration</span>
+                            <span>6 hours</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Group Size</span>
+                            <span>10</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Includes</span>
+                            <span>Dinner & Drinks</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="car-card reveal">
+                    <h3>Amazon Rainforest Trek</h3>
+                    <div class="type">5-Day Tour</div>
+                    <div class="car-img">
+                        <img src="amazon.jpg" alt="Amazon Trek">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-info-row">
+                            <span>Duration</span>
+                            <span>120 hours</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Group Size</span>
+                            <span>6</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Includes</span>
+                            <span>Lodging & Guide</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="car-card reveal">
+                    <h3>Great Barrier Reef Snorkeling</h3>
+                    <div class="type">1-Day Tour</div>
+                    <div class="car-img">
+                        <img src="great-barrier.jpg" alt="Reef Tour">
+                    </div>
+                    <div class="car-info">
+                        <div class="car-info-row">
+                            <span>Duration</span>
+                            <span>10 hours</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Group Size</span>
+                            <span>20</span>
+                        </div>
+                        <div class="car-info-row">
+                            <span>Includes</span>
+                            <span>Equipment & Lunch</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <button class="arrow right" onclick="slideRight()">&#10095;</button>
+
+
+   
+</section>
+
+
+<!--  LOCATIONS -->
+<section class="locations">
+    <div class="container">
+        <h2 class="loc-title">Our Locations</h2>
+
+        <div class="locations-grid">
+            <div class="loc-card reveal">
+                <img src="loc1.jpg" alt="">
+                <p>Almaty</p>
+            </div>
+
+            <div class="loc-card reveal">
+                <img src="loc2.webp" alt="">
+                <p>Astana</p>
+            </div>
+
+            <div class="loc-card reveal">
+                <img src="loc3.jpeg" alt="">
+                <p>Shymkent</p>
+            </div>
+
+            <div class="loc-card reveal">
+                <img src="loc4.webp" alt="">
+                <p>Aktau</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="howitworks">
+    <div class="container how-grid">
+
+        <div class="how-left reveal">
+            <h4>HOW IT WORKS</h4>
+            <h2>THE EASIEST WAY TO<br>BOOK YOUR NEXT TOUR</h2>
+            <p>Plan your adventure in minutes — fast, simple, and tailored for your journey.</p>
+            <a href="services.html" class="how-btn">GET STARTED</a>
+        </div>
+
+        <div class="how-right">
+
+            <div class="how-step reveal">
+                <img src="s1.png" alt="">
+                <h3>Choose Your Tour</h3>
+                <p>Explore our destinations and pick the perfect tour for your style, budget, and travel plans.</p>
+            </div>
+
+            <div class="how-step reveal">
+                <img src="s2.png" alt="">
+                <h3>Submit Your Request</h3>
+                <p>Send your booking request and we’ll confirm availability within minutes — no hassle.</p>
+            </div>
+
+            <div class="how-step reveal">
+                <img src="s3.png" alt="">
+                <h3>Confirm & Pay</h3>
+                <p>Quick online confirmation and payment — no long waits, fully secure.</p>
+            </div>
+
+            <div class="how-step reveal">
+                <img src="s4.png" alt="">
+                <h3>Enjoy Your Tour</h3>
+                <p>Arrive at your destination, follow the itinerary, and enjoy your trip to the fullest.</p>
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+
+
+<!-- tour video -->
+
+<section style="position:relative; height:70vh; width:100%; overflow:hidden;">
+
+  <video autoplay muted loop playsinline
+         style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+                min-width:100%; min-height:100%; object-fit:cover; opacity:0.35;">
+    <source src="video (2).mp4" type="video/mp4">
+  </video>
+
+  <div style="position:absolute; top:50%; left:50%; transform:translate(-50%, -50%);
+              text-align:center; color:white; z-index:2;">
+    <h3>Providing unforgettable travel experiences with personalized tours, ensuring comfort and adventure at every step.</h3>
+  </div>
+
+</section>
+
+<footer class="footer">
+    <div class="container">
+        <div class="footer-content reveal">
+            <div class="footer-section">
+                <div class="logo">
+                    <img src="logo.png" alt="PlanIt Tours" style="width: 50px; border-radius: 10px;">
+                </div>
+                <p>Explore the world with PlanIt Tours. Discover destinations, enjoy unique experiences, and create unforgettable memories.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="home_page.html">Home</a></li>
+                    <li><a href="About.html">About</a></li>
+                    <li><a href="services.html">Tours</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="services.html">City Tours</a></li>
+                    <li><a href="services.html">Adventure Trips</a></li>
+                    <li><a href="services.html">Cultural Excursions</a></li>
+                    <li><a href="services.html">Customized Packages</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get special tour offers and travel news</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Your Email">
+                    <button type="submit">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2025 PlanIt Tours. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+
+<script>
+let slider = document.querySelector(".cars-slider");
+let cards = document.querySelectorAll(".car-card");
+let currentIndex = 0;
+
+for (let i = 0; i < 3; i++) {
+    let clone = cards[i].cloneNode(true);
+    slider.appendChild(clone);
+}
+
+function updateSlider() {
+    slider.style.transform = `translateX(-${currentIndex * 320}px)`;
+}
+
+function slideRight() {
+    currentIndex++;
+
+    if (currentIndex >= cards.length) {
+        slider.style.transition = "none";
+        currentIndex = 0;
+        updateSlider();
+
+        setTimeout(() => {
+            slider.style.transition = "transform 0.4s ease";
+            currentIndex++;
+            updateSlider();
+        }, 20);
+    } else {
+        updateSlider();
+    }
+}
+
+function slideLeft() {
+    if (currentIndex === 0) {
+        slider.style.transition = "none";
+        currentIndex = cards.length - 1;
+        updateSlider();
+
+        setTimeout(() => {
+            slider.style.transition = "transform 0.4s ease";
+            currentIndex--;
+            updateSlider();
+        }, 20);
+    } else {
+        currentIndex--;
+        updateSlider();
+    }
+}
+
+
+    const elements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
+        });
+    }, { threshold: 0.2 });
+
+    elements.forEach(el => observer.observe(el));
+
+
+
+function toggleMenu() {
+    const nav = document.getElementById("navMenu");
+    const burger = document.querySelector(".burger");
+
+    nav.classList.toggle("show");
+    burger.classList.toggle("active");
+}
+
+
+</script>
+
+<script>
+  window.onload = () => {
+    let name = localStorage.getItem("currentUser");
+    if (!name) {
+      window.location.href = "login.html";
+      return;
+    }
+    document.getElementById("profileName").textContent = name;
+  };
+
+  function logout() {
+    localStorage.removeItem("currentUser");
+    window.location.href = "login.html";
+  }
+</script>
+
+
+
+</body>
+</html>
